@@ -34,8 +34,6 @@ class AuthServiceTest {
 
     @Test
     void register_rejectsDuplicateEmail_withoutSavingUser() {
-        // DTO kamu belum menyediakan constructor pengisi semua field.
-        // Untuk test service ini, cukup stub accessor yang digunakan.
         RegisterRequest request = mock(RegisterRequest.class);
 
         when(request.email()).thenReturn("Runner@Example.com");

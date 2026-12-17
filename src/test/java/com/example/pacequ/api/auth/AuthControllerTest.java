@@ -43,17 +43,18 @@ class AuthControllerTest {
 
     @Test
     void register_returns201_whenRequestIsValid() throws Exception {
-        // Arrange: tentukan hasil dari service tiruan.
+        // Pre build response
         UserResponse response = new UserResponse(
                 1L,
                 "runner@example.com",
                 Instant.parse("2026-12-12T06:00:00Z")
         );
 
+        // Returning Pre-build response
         when(authService.register(any(RegisterRequest.class)))
                 .thenReturn(response);
 
-        // Act + Assert: kirim request dan periksa response.
+        // Valid Register
         mockMvc.perform(post("/api/auth/register")
                         .with(csrf().asHeader())
                         .contentType(MediaType.APPLICATION_JSON)
